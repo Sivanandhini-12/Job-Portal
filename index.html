@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Website hidden until login -->
+  <div id="websiteContent" style="display:none;">
+    <header>
+      <h2>JobConnect Pro</h2>
+      <div style="display:flex; gap:10px; align-items:center;">
+      <div class="profile" id="profileName">👤 My Profile</div>
+      <button class="logout-btn" onclick="logoutUser()">Logout</button>
+    </div>
+    </header>
+
+    <section class="hero">
+      <h1>Find Your Dream Job</h1>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search jobs" />
+        <button onclick="searchJobs()">Search</button>
+      </div>
+    </section>
+
+    <section class="jobs" id="jobList">
+      <div class="job-card" data-title="frontend developer">
+        <h3>Frontend Developer</h3>
+        <p>Google • Bangalore • ₹8 LPA</p>
+        <button onclick="openApplyForm('Frontend Developer')">Apply</button>
+      </div>
+      <div class="job-card" data-title="backend developer">
+        <h3>Backend Developer</h3>
+        <p>Amazon • Hyderabad • ₹10 LPA</p>
+        <button onclick="openApplyForm('Backend Developer')">Apply</button>
+      </div>
+      <div class="job-card" data-title="full stack developer">
+        <h3>Full Stack Developer</h3>
+        <p>Zoho • Chennai • ₹7 LPA</p>
+        <button onclick="openApplyForm('Full Stack Developer')">Apply</button>
+      </div>
+      <div class="job-card" data-title="ui ux designer">
+        <h3>UI/UX Designer</h3>
+        <p>Microsoft • Pune • ₹6 LPA</p>
+        <button onclick="openApplyForm('UI/UX Designer')">Apply</button>
+      </div>
+      <div class="job-card" data-title="data analyst">
+        <h3>Data Analyst</h3>
+        <p>TCS • Chennai • ₹5 LPA</p>
+        <button onclick="openApplyForm('Data Analyst')">Apply</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- First screen auth -->
+  <div class="modal" id="welcomeModal">
+    <div class="modal-content">
+      <h2>Welcome</h2>
+      <p>Please login or register to continue</p>
+      <button onclick="openModal('loginModal')">Login</button>
+      <button onclick="openModal('registerModal')">Register</button>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="loginModal">
+    <div class="modal-content">
+      <h2>Login</h2>
+      <input type="email" id="loginEmail" placeholder="Email">
+      <input type="password" id="loginPassword" placeholder="Password">
+      <button onclick="loginUser()">Login</button>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="registerModal">
+    <div class="modal-content">
+      <h2>Register</h2>
+      <input type="text" id="regName" placeholder="Full Name">
+      <input type="email" id="regEmail" placeholder="Email">
+      <input type="password" id="regPassword" placeholder="Password">
+      <button onclick="registerUser()">Register</button>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="applyModal">
+    <div class="modal-content">
+      <h2>Apply Job</h2>
+      <input type="text" id="appName" placeholder="Full Name">
+      <input type="email" id="appEmail" placeholder="Email">
+      <input type="text" id="appPhone" placeholder="Phone Number">
+      <input type="text" id="appSkills" placeholder="Skills">
+      <input type="file" id="appResume">
+      <button onclick="submitApplication()">Submit</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
